@@ -94,6 +94,10 @@
   @media(max-width:620px){.grid{grid-template-columns:1fr}}
   .card{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
   .card img{width:100%;height:190px;object-fit:cover;display:block}
+  .card .card-ph{height:190px;background:linear-gradient(135deg,var(--ink) 0%,#2c2f28 100%);color:var(--bg);display:flex;align-items:flex-end;padding:14px}
+  .card .card-ph span{font-family:"Oswald";text-transform:uppercase;letter-spacing:.08em;font-size:15px;opacity:.85}
+  .card .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge-new{background:var(--signal);color:#fff}
   .card-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
   .card h3{font-size:20px}
   .card p{color:var(--muted);margin:0;font-size:15.5px}
@@ -163,6 +167,10 @@
   .join input{flex:1;min-width:240px;padding:14px;border:2px solid var(--bg);background:transparent;color:var(--bg);font-size:16px;min-height:52px}
   .join input::placeholder{color:#9a9d90}
   .join .msg{margin-top:12px;font-weight:600;color:#c6d98c;min-height:24px}
+  .magnet{border:2px solid #c6d98c;padding:22px;margin:26px 0 4px;max-width:620px}
+  .magnet h3{font-size:22px;color:#c6d98c;margin:10px 0 6px}
+  .magnet p{margin:0}
+  .badge-free{background:#c6d98c;color:#14160f}
   .socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
   .socials a{border:1.5px solid var(--bg);color:var(--bg);text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;padding:12px 18px;min-height:48px;display:inline-flex;align-items:center}
   /* disclosure */
@@ -242,6 +250,17 @@
     </div>
   </section>
 
+  <!-- LATEST DROPS -->
+  <section id="latest" aria-labelledby="latest-h" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="kicker">Fresh Drops</div>
+      <div class="sec-head">
+        <div><h2 id="latest-h">Latest drops</h2><p>The newest standards in the library, newest first. Every drop posts to YouTube and Instagram on schedule — then it lives here with the full standard and gear list underneath it.</p></div>
+      </div>
+      <div class="grid" id="latestGrid"></div>
+    </div>
+  </section>
+
   <!-- DRILL LIBRARY -->
   <section id="drills" aria-labelledby="drills-h" style="padding-top:10px">
     <div class="wrap">
@@ -268,7 +287,7 @@
             <h4 class="cond" style="font-size:19px;margin:14px 0 4px">How to run it</h4>
             <ol id="dSteps"></ol>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-              <a class="btn btn-ink" href="https://www.youtube.com/@DarkTideTactical" target="_blank" rel="noopener">▶ Watch the video</a>
+              <a class="btn btn-ink" id="dVideo" href="https://www.youtube.com/@DarkTideTactical" target="_blank" rel="noopener">▶ Watch the video</a>
               <a class="btn btn-line" href="#timer">Score it with the shot timer</a>
             </div>
           </div>
@@ -384,6 +403,11 @@
     <div class="wrap">
       <h2 id="join-h">The Tide Report — our email list</h2>
       <p>One email a week: the week's drills with their standards, new gear in the store, and what's coming next. No spam, no selling your address, unsubscribe anytime.</p>
+      <div class="magnet">
+        <span class="badge badge-free">Free — for Tide Report subscribers</span>
+        <h3>The First 10 Standards</h3>
+        <p>Our first ten drills as a printable drill-card pack: setup, distance, rounds, both pars, and a scorecard for every run — made to live in your range bag. Join The Tide Report with the form below and the pack is yours when it drops, free. Subscribers get it first, before it goes anywhere else.</p>
+      </div>
       <form id="joinForm" novalidate>
         <label for="joinEmail" class="hidden" style="position:absolute;left:-9999px">Email address</label>
         <input type="email" id="joinEmail" placeholder="you@example.com" autocomplete="email" required />
@@ -480,21 +504,56 @@
      desc:'The fast-cut station format from our conditioning videos: sprint between stations, push the sled, climb the rope, then shoot a short string with your heart rate up. Fitness is a shooting skill.',
      steps:['Set 3 stations 20–30 yards apart: sled push, rope climb (or heavy carry), and a firing point.','Sprint station to station — no jogging between efforts.','At the firing point: control your breathing, then fire the prescribed 5-round string.','Score shooting only — fitness is the stressor, accuracy is still the standard.','Scale the load and height to your ability; never climb fatigued without a spotter and mats.'],
      dist:'Stations 20–30 yards apart',rounds:'5 per station run',start:'Standing at station 1',par1:'Clean string under elevated heart rate',par2:'Clean string, faster split between stations',score:'Hits in zone — fitness never excuses a miss',
-     gear:'Training apparel and gloves from our store; sled and rope are range/gym equipment — see Recommended.'}
+     gear:'Training apparel and gloves from our store; sled and rope are range/gym equipment — see Recommended.'},
+    {num:1,id:'your-grip-is-the-problem',cat:'pistol',catLabel:'Pistol',title:'Your Grip Is the Problem',img:'',alt:'Instructor demonstrating a high two-handed pistol grip at the firing line',video:'https://www.youtube.com/shorts/YwHIp0ixCMs',
+ desc:'The first Dark Tide drill — and the fix that costs nothing. Most shooters blame the gun, the ammo, the sights; nine times out of ten it\u2019s the two hands holding it. Fire a group with your normal grip, rebuild it — firing hand high and tight, support hand clamping, both thumbs forward — then fire again. Same gun, same ammo. The paper shows you what changed.',
+ steps:['Fire 5 rounds at 7 yards with your normal grip. Keep the target.','Rebuild the grip: firing hand high and tight on the backstrap, support hand filling the gap and clamping, both thumbs forward, pointing at the target.','Fire 5 more rounds — same gun, same ammo, nothing changed but the grip.','Compare the two groups side by side. Photograph both.'],
+ dist:'7 yards',rounds:'10 (5 + 5 — two groups)',start:'Standing at the firing line, gun in hand',par1:'No clock — the group is the standard',par2:'—',score:'Group size, old grip vs. corrected grip — the corrected group tightens, or the grip wasn\u2019t rebuilt',
+ gear:'Paper targets and eye & ear pro from our store; grip trainers and dry-fire training aids from Recommended Gear.'},
+    {num:2,id:'tide-check',cat:'transitions',catLabel:'Transitions',title:'The Tide Check',img:'',alt:'First-person view of a pistol-to-carbine transition drill on the range',
+ desc:'The Dark Tide transition standard, filmed entirely POV: five pistol rounds, top off the magazine, then five carbine rounds — everything inside the chest zone against a 12-second par. The reload is where this drill is lost, so the reload is what the camera watches.',
+ steps:['Set 2 paper targets and 1 steel at about 10 yards. Pistol holstered, carbine slung or staged at the line.','On the beep, draw and fire 5 pistol rounds into the chest zone.','Top off the pistol magazine — gun stays pointed downrange, finger indexed.','Transition to the carbine and fire 5 more rounds into the chest zone.','Call the time out loud and walk the target down: every hit gets judged against the chest zone, pass or fail, no rounding.'],
+ dist:'About 10 yards',rounds:'10 (5 pistol + 5 carbine)',start:'Holstered pistol, carbine slung',par1:'12.0s, all hits in the chest zone',par2:'10.0s, all hits in the chest zone',score:'Time + hits — a round out of the zone or a second over par fails the run',
+ gear:'Paper targets and eye & ear pro from our store; shot timer, two-point sling, and mag pouch from Recommended Gear.'},
+    {num:3,id:'own-the-distance',cat:'pistol',catLabel:'Pistol',title:'Own the Distance — The Ladder',img:'',alt:'Shooter running a pistol drill at marked yard lines on an outdoor range',
+ desc:'The Dark Tide standard for finding your real distance. Draw and put 3 rounds in the chest zone at 3 yards, then 5, then 7, then 10 — five clean runs in a row earns the next distance, and one miss resets the count to zero. The ladder doesn\u2019t grade effort. It grades the paper.',
+ steps:['Mark yard lines at 3, 5, 7, and 10. One paper target on a stand. Start holstered.','At 3 yards: draw, 3 rounds, chest zone. Clean run = all 3 in the zone.','Five clean runs in a row at a distance moves you back to the next line. A miss or a round out of the zone resets the count to zero at that distance.','Work the ladder honestly — stop where it stops you and record the distance.','Graduation standard: the full run at 10 yards, clean, under 9.0 seconds.'],
+ dist:'3 / 5 / 7 / 10 yards',rounds:'3 per run',start:'Holstered',par1:'5 clean runs in a row to advance',par2:'10 yd graduation — clean under 9.0s',score:'Consecutive clean runs — one miss resets the count to zero',
+ gear:'Paper target and eye & ear pro from our store; holster and belt setup and a shot timer from Recommended Gear.'},
+    {num:4,id:'two-and-one',cat:'pistol',catLabel:'Pistol',title:'Two and One, On the Clock',img:'',alt:'Shooter drawing from the holster during a timed pistol drill',
+ desc:'Two to the chest, one to the head, from the holster at five yards — against a two-second standard with every round in its zone. The clock grades your speed; the paper grades your placement. You need both, and the walk-down teaches where the rounds actually belong: high center chest on the spine line, head shot in the brow box.',
+ steps:['Set one fresh paper target at 5 yards. Mark the chest zone and the brow box before you start.','Start holstered. On the beep, draw and fire 2 rounds to the chest zone, then 1 round to the head box.','Call the time out loud and walk the target down — judge every hole against its zone.','Under time with a round out fails. In the zones over time fails. Record both numbers.','Train it dry first, dozens of clean reps, before running it live.'],
+ dist:'5 yards',rounds:'3 (2 chest + 1 head)',start:'Holstered',par1:'2.00s, all three rounds in their zones',par2:'1.75s, all three rounds in their zones',score:'Time + placement — both numbers count, a miss in either fails the run',
+ gear:'Zone-marked paper targets and eye & ear pro from our store; holster and a shot timer from Recommended Gear.'},
+    {num:5,id:'baseline-burden',cat:'movement',catLabel:'Movement & Conditioning',title:'Baseline / Burden — The Battery',img:'',alt:'Shooter pushing a weighted sled beside the firing line during a conditioning drill',
+ desc:'Four drills, scored fresh — then scored again with a 60-second sled push before every one. Round two has no time standard: the standard is hits, and a round out of the zone fails the drill at any speed. The gap between your two scoreboards is the most honest number in your training.',
+ steps:['Set 2 paper targets and 1 steel at 7–10 yards, with a sled or sprint lane beside the firing line.','Baseline round — run all four drills fresh and post every time: low-ready carbine 1 round (par 1.0s), pistol draw 2 rounds (par 2.00s), combat reload 2+2 (par 5.0s), transition check 2+2 (par 4.0s).','Burden round — 60 seconds of sled push or sprint immediately before each drill, then run it again.','Score round two on hits only: any round out of the zone fails that drill, however fast it was.','Write both boards down side by side. The delta is your real score.'],
+ dist:'5–10 yards',rounds:'11 per pass · 22 total (baseline + burden)',start:'Varies by drill — low ready / holstered',par1:'Baseline pars: 1.0s / 2.00s / 5.0s / 4.0s',par2:'Burden round: hits only — out of the zone fails',score:'Two scoreboards compared — the delta between fresh and burden is the score',
+ gear:'Training apparel and gloves, paper targets, and eye & ear pro from our store; shot timer and two-point sling from Recommended Gear. Sled is range/gym equipment — see Recommended.'},
+    {num:6,id:'backward-standard',cat:'movement',catLabel:'Movement & Conditioning',title:'The Backward Standard',img:'',alt:'Shooter moving backward while firing a revolver on an outdoor range',
+ desc:'Draw on the move: six rounds — a full cylinder — while retreating, every round inside the chest zone, finished inside 21 feet of travel. Four seconds with zero misses, run from the 5-yard line and then the 10. Movement doesn\u2019t break your shooting; it exposes the parts that were only working standing still.',
+ steps:['Mark start lines at 5 and 10 yards and a 21-foot travel line behind them. One paper target.','On the beep, draw while moving backward and fire 6 rounds, keeping every round in the chest zone.','Finish the string inside 21 feet of travel. Call the time and the hit count out loud — both numbers.','Run it again from the 10-yard start line.','A miss fails the run at any time, however fast. Walk the target down and judge the group against the zone.'],
+ dist:'5 and 10 yard start lines · 21 ft of travel',rounds:'6 (full cylinder)',start:'Holstered, on the move',par1:'4.0s, zero misses (5 yd start)',par2:'4.0s, zero misses (10 yd start)',score:'Time + hit count — one round out of the zone fails the run at any speed',
+ gear:'Paper target and eye & ear pro from our store; revolver holster and a shot timer from Recommended Gear.'}
   ];
 
   var grid=document.getElementById('drillGrid');
+  function drillCard(d,isNew){
+    var el=document.createElement('article'); el.className='card';
+    var media=d.img?'<img src="'+d.img+'" alt="'+d.alt+'" loading="lazy" />':'<div class="card-ph" role="img" aria-label="'+d.alt+'"><span>'+d.title+'</span></div>';
+    var badges='<span class="badge badge-cat">'+d.catLabel+'</span>'+(isNew?'<span class="badge badge-new">New</span>':'');
+    el.innerHTML=media+
+      '<div class="card-body"><div class="badges">'+badges+'</div>'+
+      '<h3>'+d.title+'</h3><p>'+d.desc+'</p>'+
+      '<div class="meta"><span>📍 '+d.dist+'</span><span>◎ '+d.rounds+' rds</span></div>'+
+      '<button class="btn btn-ink" data-drill="'+d.id+'">View drill &amp; standard</button></div>';
+    return el;
+  }
   function renderDrills(filter){
     grid.innerHTML='';
     DRILLS.forEach(function(d){
       if(filter!=='all' && d.cat!==filter) return;
-      var el=document.createElement('article'); el.className='card';
-      el.innerHTML='<img src="'+d.img+'" alt="'+d.alt+'" loading="lazy" />'+
-        '<div class="card-body"><span class="badge badge-cat">'+d.catLabel+'</span>'+
-        '<h3>'+d.title+'</h3><p>'+d.desc+'</p>'+
-        '<div class="meta"><span>📍 '+d.dist+'</span><span>◎ '+d.rounds+' rds</span></div>'+
-        '<button class="btn btn-ink" data-drill="'+d.id+'">View drill &amp; standard</button></div>';
-      grid.appendChild(el);
+      grid.appendChild(drillCard(d,false));
     });
     if(!grid.children.length){ grid.innerHTML='<p style="color:var(--muted)">No drills in this category yet — check back after the next drop.</p>'; }
   }
@@ -509,9 +568,8 @@
   });
 
   var detail=document.getElementById('drillDetail');
-  grid.addEventListener('click',function(e){
-    var btn=e.target.closest('[data-drill]'); if(!btn) return;
-    var d=DRILLS.filter(function(x){return x.id===btn.getAttribute('data-drill');})[0]; if(!d) return;
+  function openDrill(id){
+    var d=DRILLS.filter(function(x){return x.id===id;})[0]; if(!d) return;
     document.getElementById('dCat').textContent=d.catLabel;
     document.getElementById('dTitle').textContent=d.title;
     document.getElementById('dDesc').textContent=d.desc;
@@ -523,9 +581,23 @@
     document.getElementById('dPar2').textContent=d.par2;
     document.getElementById('dScore').textContent=d.score;
     document.getElementById('dGear').textContent=d.gear;
+    document.getElementById('dVideo').href=d.video?d.video:'https://www.youtube.com/@DarkTideTactical';
     detail.classList.add('open');
     detail.scrollIntoView({behavior:'smooth',block:'nearest'});
-  });
+  }
+  function drillClick(e){
+    var btn=e.target.closest('[data-drill]'); if(!btn) return;
+    openDrill(btn.getAttribute('data-drill'));
+  }
+  grid.addEventListener('click',drillClick);
+
+  /* ---------- latest drops ---------- */
+  var latestGrid=document.getElementById('latestGrid');
+  DRILLS.filter(function(d){return typeof d.num==='number';})
+    .sort(function(a,b){return b.num-a.num;})
+    .slice(0,4)
+    .forEach(function(d){ latestGrid.appendChild(drillCard(d,true)); });
+  latestGrid.addEventListener('click',drillClick);
 
   /* ---------- gear data ---------- */
   var STORE=[
