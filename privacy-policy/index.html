@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Website Privacy Policy — Dark Tide Tactical. What darktidetacticalusa.com collects, and what it doesn't." />
+<link rel="icon" href="data:," />
+<title>Website Privacy Policy — Dark Tide Tactical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f2f1ec; --surface:#ffffff; --surface2:#e9e8e0; --ink:#191a17; --muted:#5c5e56;
+    --line:#d8d7cc; --accent:#4a5d23; --accent-ink:#ffffff; --signal:#b45309; --signal-bg:#fdf3e3;
+    --badge-own:#4a5d23; --badge-aff:#7c2d12; --header-bg:rgba(242,241,236,.92);
+    --shadow:0 10px 30px rgba(20,22,16,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101110; --surface:#1a1c19; --surface2:#23261f; --ink:#eceee6; --muted:#a7ab9d;
+      --line:#33362d; --accent:#a9c46a; --accent-ink:#14160f; --signal:#f0a04b; --signal-bg:#2a2117;
+      --badge-own:#a9c46a; --badge-aff:#f0a04b; --header-bg:rgba(16,17,16,.92);
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.55}
+  h1,h2,h3,.cond{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.08;margin:0}
+  .cond{font-family:"Barlow Condensed",sans-serif}
+  a{color:var(--accent)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+  .nav{display:flex;align-items:center;gap:18px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .brand-mark{width:42px;height:42px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"Oswald";font-weight:700;font-size:15px;letter-spacing:.05em;clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%)}
+  .brand b{font-family:"Oswald";font-size:19px;letter-spacing:.06em;display:block;line-height:1}
+  .brand span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  nav.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  nav.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;padding:10px 10px;min-height:36px;display:inline-flex;align-items:center}
+  nav.links a:hover{color:var(--accent)}
+  .nav-cta{background:var(--ink);color:var(--bg)!important;padding:10px 16px!important}
+  .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);font-weight:700;padding:8px 14px;cursor:pointer}
+  @media(max-width:860px){ nav.links{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:10px} nav.links.open{display:flex} .menu-btn{display:block} .nav{flex-wrap:wrap} }
+  main{padding:44px 0 56px}
+  .policy{max-width:820px}
+  .policy h1{font-size:38px;margin-bottom:8px}
+  .policy .updated{color:var(--muted);font-size:15px;margin:0 0 26px}
+  .policy h2{font-size:21px;margin:30px 0 10px}
+  .policy p{margin:0 0 14px}
+  .policy ul{margin:0 0 14px;padding-left:22px}
+  .policy li{margin-bottom:6px}
+  footer{border-top:2px solid var(--ink);padding:34px 0 44px}
+  footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  footer p{color:var(--muted);font-size:14px;max-width:640px}
+  footer nav{margin-left:auto;display:flex;flex-direction:column;gap:6px}
+  footer nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:4px 0;min-height:32px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Dark Tide Tactical home">
+      <span class="brand-mark">DT</span>
+      <span><b>DARK TIDE TACTICAL</b><span>Train · Drill · Gear Up</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="links" id="navLinks" aria-label="Main">
+      <a href="/#drills">Drills</a>
+      <a href="/#timer">Shot Timer</a>
+      <a href="/#store">Our Store</a>
+      <a href="/#recommended">Recommended</a>
+      <a href="/#safety">Safety</a>
+      <a href="/#schedule">Schedule</a>
+      <a href="/#disclosure">Disclosure</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap policy">
+    <h1>Website Privacy Policy — Dark Tide Tactical</h1>
+    <p class="updated">Last updated: December 24, 2026</p>
+
+    <p>This policy covers the website darktidetacticalusa.com (the "Site"), operated by Ulysses A. Minaya DBA Dark Tide Tactical. It explains what this website collects — which is very little — and what happens to it. The Standard training app has its own privacy policy, posted at <a href="/privacy">/privacy</a>. Purchases in our website store are covered by the privacy policy posted on the store itself.</p>
+
+    <h2>What this Site collects</h2>
+    <ul>
+      <li><b>Email list signups.</b> If you join The Tide Report, the signup opens an email from your own mail app to subscribe@darktidetacticalusa.com with the address you entered. We receive that email address and use it only to send The Tide Report. We never sell, rent, or share the list.</li>
+      <li><b>Basic hosting logs.</b> Our hosting provider (Netlify) automatically records standard technical information when you visit — IP address, browser type, pages requested, and timestamps — to operate and secure the site.</li>
+      <li><b>Nothing else.</b> This Site has no user accounts, no passwords, no checkout, and no comment system. We do not collect names, payment details, or location data through this Site.</li>
+    </ul>
+
+    <h2>Cookies and tracking</h2>
+    <p>This Site does not set advertising or cross-site tracking cookies, and we do not run third-party analytics or ad pixels on it. Your browser may store small amounts of local data (for example, shot-timer or display preferences) on your own device; that data stays on your device and is not sent to us.</p>
+
+    <h2>Links to other sites</h2>
+    <p>The Site links to our stores (our website store and our Amazon storefront), to The Standard app page, and to affiliate partners such as Primary Arms and T.REX ARMS. When you follow a link and buy or browse there, that site's own privacy policy governs what it collects. Links labeled "Recommended — Affiliate" may earn us a commission; the retailer, not us, handles your purchase data.</p>
+
+    <h2>How we use email addresses</h2>
+    <p>Only to send The Tide Report and to answer messages you send us. Every issue includes an unsubscribe path, and you can also write to us at the address below and we will remove you. We do not use the list for third-party marketing.</p>
+
+    <h2>Children</h2>
+    <p>This Site is firearms-training education for adults. It is not directed at children under 13, and we do not knowingly collect information from children under 13.</p>
+
+    <h2>Changes and contact</h2>
+    <p>If this policy changes, the updated version will be posted here with a new date. Questions about this policy: Dark Tide Tactical — ulysses@darktidetacticalusa.com — (310) 929-0394.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/" style="margin-bottom:10px"><span class="brand-mark">DT</span><span><b>DARK TIDE TACTICAL</b><span>darktidetacticalusa.com</span></span></a>
+      <p>As an Amazon Associate I earn from qualifying purchases. See the <a href="/#disclosure">full disclosure</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/#drills">Drill Library</a>
+      <a href="/cards/">Printable Drill Cards</a>
+      <a href="/#store">Our Store</a>
+      <a href="/privacy-policy">Website Privacy Policy</a>
+      <a href="/privacy">App Privacy Policy</a>
+      <a href="/terms">Terms of Use</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>
+  var menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',function(){ var open=nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded',open?'true':'false'); });
+</script>
+</body>
+</html>
