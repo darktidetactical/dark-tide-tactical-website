@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Printable drill card for The Tide Check: setup, distance, rounds, both pars, the full standard, and a scorecard. From the Dark Tide Tactical drill library." />
+<link rel="icon" href="data:," />
+<title>The Tide Check — Printable Drill Card — Dark Tide Tactical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#f2f1ec;--surface:#ffffff;--ink:#191a17;--muted:#5c5e56;--line:#d8d7cc;
+    --accent:#4a5d23;--header-bg:rgba(242,241,236,.92)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.55}
+  h1,h2,h3{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.08;margin:0}
+  a{color:var(--accent)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+  .nav{display:flex;align-items:center;gap:18px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .brand-mark{width:42px;height:42px;background:var(--ink);color:var(--bg);display:grid;place-items:center;
+    font-family:"Oswald";font-weight:700;font-size:15px;letter-spacing:.05em;clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%)}
+  .brand b{font-family:"Oswald";font-size:19px;letter-spacing:.06em;display:block;line-height:1}
+  .brand span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  nav.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  nav.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;padding:10px}
+  .toolbar{max-width:820px;margin:22px auto 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;
+    text-transform:uppercase;letter-spacing:.06em;font-size:14px;padding:12px 18px;border:0;cursor:pointer;font-family:"Barlow"}
+  .btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  main{padding:10px 20px 40px}
+  footer{border-top:2px solid var(--ink);margin-top:30px}
+  footer .wrap{padding-top:18px;padding-bottom:26px;color:var(--muted);font-size:14px}
+  @media print{
+    header,footer,.toolbar,.noprint{display:none!important}
+    body{background:#fff}
+    main{padding:0}
+    .sheet{border:0;box-shadow:none;max-width:none}
+  }
+  @page{size:Letter;margin:.4in}
+
+  .sheet{background:#fff;color:#191a17;border:1px solid #d8d7cc;max-width:820px;margin:0 auto;
+    padding:0;box-shadow:0 10px 30px rgba(20,22,16,.12)}
+  .card-band{background:#131310;color:#f2f1ec;padding:16px 26px 13px;border-bottom:4px solid #c9a227;
+    display:flex;align-items:center;gap:14px}
+  .card-mark{width:46px;height:46px;border:2px solid #c9a227;color:#f2f1ec;display:grid;place-items:center;
+    font-family:"Oswald";font-weight:700;font-size:16px;letter-spacing:.05em;flex:none;
+    clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%)}
+  .card-band b{font-family:"Oswald";font-size:20px;letter-spacing:.07em;display:block;line-height:1}
+  .card-band .tag{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#c9c9bd}
+  .card-band .right{margin-left:auto;text-align:right;flex:none}
+  .card-band .right .dc{font-family:"Oswald";font-size:15px;letter-spacing:.18em;color:#c9a227;display:block}
+  .card-band .right .cn{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9c9bd;margin-top:3px;display:block}
+  .card-body{padding:20px 26px 18px}
+  .card-body h1{font-size:30px;margin:0 0 2px}
+  .card-cat{display:inline-block;font-family:"Barlow Condensed";font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;font-size:13px;color:#4a5d23;border:1.5px solid #4a5d23;padding:2px 8px;margin-bottom:8px}
+  .card-desc{color:#3c3e37;margin:6px 0 14px;font-size:15.5px;line-height:1.45}
+  .spec{display:grid;grid-template-columns:1fr 1fr 1fr;border:1.5px solid #191a17;margin:0 0 14px}
+  .spec div{padding:7px 10px;border-right:1px solid #d8d7cc;border-bottom:1px solid #d8d7cc}
+  .spec div:nth-child(3n){border-right:0}
+  .spec div:nth-child(n+4){border-bottom:0}
+  .spec span{display:block;font-family:"Barlow Condensed";font-weight:600;font-size:11.5px;
+    letter-spacing:.16em;text-transform:uppercase;color:#5c5e56}
+  .spec b{font-size:14.5px;line-height:1.3;display:block}
+  .card-body h2{font-size:16px;margin:14px 0 6px;border-bottom:2px solid #c9a227;padding-bottom:3px}
+  .steps{margin:0;padding-left:20px;font-size:14.5px;line-height:1.45}
+  .steps li{margin:0 0 3px}
+  .gear{font-size:14px;color:#3c3e37;margin:0}
+  table.score{width:100%;border-collapse:collapse;margin-top:6px}
+  table.score th{font-family:"Barlow Condensed";font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    font-size:12px;text-align:left;background:#131310;color:#f2f1ec;padding:5px 8px}
+  table.score td{border:1px solid #c9c8bb;height:21px;padding:0 8px;font-size:13px}
+  table.score td.n{width:34px;text-align:center;color:#5c5e56;font-family:"Barlow Condensed";font-weight:600}
+  table.score td.dt{width:92px} table.score td.tm{width:82px} table.score td.pf{width:74px}
+  .safety{margin-top:14px;border:1.5px solid #191a17;padding:8px 12px}
+  .safety b{font-family:"Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+  .safety ol{margin:4px 0 0;padding-left:18px;font-size:12.5px;line-height:1.4;color:#3c3e37}
+  .card-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;
+    font-size:12px;color:#5c5e56;border-top:1px solid #d8d7cc;padding-top:8px}
+  @media print{
+    .card-band{padding:10px 22px 8px}
+    .card-body{padding:11px 22px 6px}
+    .card-body h1{font-size:24px}
+    .card-cat{margin-bottom:4px}
+    .card-desc{font-size:13.5px;margin:3px 0 8px;line-height:1.35}
+    .spec{margin:0 0 8px}
+    .spec div{padding:4px 9px}
+    .spec b{font-size:13px}
+    .spec span{font-size:11px}
+    .card-body h2{font-size:14px;margin:8px 0 3px}
+    .steps{font-size:13px;line-height:1.33}
+    .steps li{margin:0 0 1px}
+    .gear{font-size:12.5px}
+    table.score td{height:15.5px}
+    table.score th{padding:4px 8px}
+    .safety{margin-top:8px;padding:5px 10px}
+    .safety ol{font-size:11.5px;line-height:1.32;margin-top:2px;columns:2;column-gap:26px}
+    .card-foot{margin-top:7px;padding-top:5px;font-size:11px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Dark Tide Tactical home">
+      <span class="brand-mark">DT</span>
+      <span><b>DARK TIDE TACTICAL</b><span>Train &middot; Drill &middot; Gear Up</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="/#drills">Drills</a>
+      <a href="/cards/">Drill Cards</a>
+      <a href="/#timer">Shot Timer</a>
+      <a href="https://shop.darktidetacticalusa.com/shop/" target="_blank" rel="noopener">Shop</a>
+      <a href="/#safety">Safety</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="toolbar noprint">
+    <button class="btn" onclick="window.print()">Print this card</button>
+    <a class="btn line" href="/cards/">All drill cards</a>
+    <a class="btn line" href="/#drills">Back to the drill library</a>
+  </div>
+<article class="sheet">
+    <div class="card-band">
+      <span class="card-mark">DT</span>
+      <span><b>DARK TIDE TACTICAL</b><span class="tag">Train &middot; Drill &middot; Gear Up</span></span>
+      <span class="right"><span class="dc">DRILL CARD</span><span class="cn">Card 7 of 11</span></span>
+    </div>
+    <div class="card-body">
+      <span class="card-cat">Transitions</span>
+      <h1>The Tide Check</h1>
+      <p class="card-desc">The Dark Tide transition standard: five pistol rounds, top off the magazine, then five carbine rounds — everything inside the chest zone against a 12-second par. The reload is where this drill is lost. In the video, Achilles Heel Tactical runs the check drill inside the Man Card battery — transitions both ways, a pistol reload and a rifle reload, against an 8-second par.</p>
+      <div class="spec">
+        <div><span>Distance</span><b>About 10 yards</b></div>
+        <div><span>Rounds</span><b>10 (5 pistol + 5 carbine)</b></div>
+        <div><span>Start position</span><b>Holstered pistol, carbine slung</b></div>
+        <div><span>Par &mdash; solid</span><b>12.0s, all hits in the chest zone</b></div>
+        <div><span>Par &mdash; advanced</span><b>10.0s, all hits in the chest zone</b></div>
+        <div><span>Scoring</span><b>Time + hits — a round out of the zone or a second over par fails the run</b></div>
+      </div>
+      <h2>How to run it</h2>
+      <ol class="steps">
+      <li>Set 2 paper targets and 1 steel at about 10 yards. Pistol holstered, carbine slung or staged at the line.</li>
+      <li>On the beep, draw and fire 5 pistol rounds into the chest zone.</li>
+      <li>Top off the pistol magazine — gun stays pointed downrange, finger indexed.</li>
+      <li>Transition to the carbine and fire 5 more rounds into the chest zone.</li>
+      <li>Call the time out loud and walk the target down: every hit gets judged against the chest zone, pass or fail, no rounding.</li>
+      </ol>
+      <h2>Gear</h2>
+      <p class="gear">Paper targets and eye &amp; ear pro from our store; shot timer, two-point sling, and mag pouch from Recommended Gear.</p>
+      <h2>Scorecard &mdash; log every run</h2>
+      <table class="score">
+        <tr><th>Run</th><th>Date</th><th>Time</th><th>Hits / Score</th><th>Pass / Fail</th></tr>
+        <tr><td class="n">1</td><td class="dt"></td><td class="tm"></td><td></td><td class="pf"></td></tr>
+        <tr><td class="n">2</td><td class="dt"></td><td class="tm"></td><td></td><td class="pf"></td></tr>
+        <tr><td class="n">3</td><td class="dt"></td><td class="tm"></td><td></td><td class="pf"></td></tr>
+        <tr><td class="n">4</td><td class="dt"></td><td class="tm"></td><td></td><td class="pf"></td></tr>
+        <tr><td class="n">5</td><td class="dt"></td><td class="tm"></td><td></td><td class="pf"></td></tr>
+        <tr><td class="n">6</td><td class="dt"></td><td class="tm"></td><td></td><td class="pf"></td></tr>
+        <tr><td class="n">7</td><td class="dt"></td><td class="tm"></td><td></td><td class="pf"></td></tr>
+        <tr><td class="n">8</td><td class="dt"></td><td class="tm"></td><td></td><td class="pf"></td></tr>
+      </table>
+      <div class="safety">
+        <b>Safety first &mdash; the four rules, every rep</b>
+        <ol>
+      <li>Treat every firearm as if it&rsquo;s loaded</li>
+      <li>Never point at anything you aren&rsquo;t willing to destroy</li>
+      <li>Finger off the trigger until you&rsquo;re on target and have decided to fire</li>
+      <li>Know your target &mdash; and what&rsquo;s beyond it</li>
+        </ol>
+      </div>
+      <div class="card-foot">
+        <span>Dark Tide Tactical &mdash; Ulysses Minaya</span>
+        <span>Watch the drill: Achilles Heel Tactical &mdash; youtube.com (link in the online library)</span>
+        <span>darktidetacticalusa.com/cards/tide-check/</span>
+      </div>
+    </div>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Dark Tide Tactical &mdash; Ulysses Minaya &middot; <a href="/">darktidetacticalusa.com</a> &middot;
+    <a href="/#drills">Drill Library</a> &middot; <a href="/cards/">Printable Drill Cards</a> &middot;
+    <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Use</a> &middot; <a href="/contact">Contact</a></p>
+    <p>Content is education, not a substitute for in-person instruction from a qualified instructor. Follow all local laws, your range&rsquo;s rules, and the four safety rules on every rep.</p>
+  </div>
+</footer>
+</body>
+</html>

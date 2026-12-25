@@ -99,6 +99,7 @@
   .card .badges{display:flex;gap:6px;flex-wrap:wrap}
   .badge-new{background:var(--signal);color:#fff}
   .card-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .print-link{font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border-bottom:2px solid var(--accent);align-self:flex-start;padding:2px 0}
   .card h3{font-size:20px}
   .card p{color:var(--muted);margin:0;font-size:15.5px}
   .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
@@ -293,7 +294,7 @@
               <p style="color:var(--muted);font-size:14px;margin:8px 0 0">Video: <a id="dVideoCredit" href="#" target="_blank" rel="noopener"></a> — watch on their channel</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-              <a class="btn btn-line" href="#timer">Score it with the shot timer</a>
+              <a class="btn btn-line" href="#timer">Score it with the shot timer</a>               <a class="btn btn-line" id="dCard" href="/cards/safety-check/" target="_blank" rel="noopener">Printable card</a>
             </div>
           </div>
           <div>
@@ -535,6 +536,7 @@
     </div>
     <nav aria-label="Footer">
       <a href="#drills">Drill Library</a>
+      <a href="/cards/">Printable Drill Cards</a>
       <a href="#timer">Shot Timer</a>
       <a href="#store">Our Store</a>
       <a href="#recommended">Recommended Gear</a>
@@ -626,7 +628,7 @@
       '<div class="card-body"><div class="badges">'+badges+'</div>'+
       '<h3>'+d.title+'</h3><p>'+d.desc+'</p>'+
       '<div class="meta"><span>📍 '+d.dist+'</span><span>◎ '+d.rounds+' rds</span></div>'+
-      '<button class="btn btn-ink" data-drill="'+d.id+'">View drill &amp; standard</button></div>';
+      '<button class="btn btn-ink" data-drill="'+d.id+'">View drill &amp; standard</button> <a class="print-link" href="/cards/'+d.id+'/" target="_blank" rel="noopener">Printable card</a></div>';
     return el;
   }
   function renderDrills(filter){
@@ -660,7 +662,7 @@
     document.getElementById('dPar1').textContent=d.par1;
     document.getElementById('dPar2').textContent=d.par2;
     document.getElementById('dScore').textContent=d.score;
-    document.getElementById('dGear').textContent=d.gear;
+    document.getElementById('dGear').textContent=d.gear;     document.getElementById('dCard').href='/cards/'+d.id+'/';
     var dVid=(d.video||'').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
     document.getElementById('dVideoFrame').src=dVid?('https://www.youtube-nocookie.com/embed/'+dVid[1]):'';
     var dCred=document.getElementById('dVideoCredit');
